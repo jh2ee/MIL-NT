@@ -16,14 +16,17 @@ Participant-level Alzheimer’s disease (AD) vs. cognitively normal (NC) classif
 
 ## APOE-only classification accuracy
 
-Baseline scores are 5-fold means.
+The DeepSEA, KEGRU, and DeeperBind scores are 5-fold means from a published ADNI benchmark. SNP2Vec’s score is a 10-fold mean from its Hong Kong cohort. The model references point to the original papers.
 
-| Model | Accuracy |
-| --- | ---: |
-| **MIL-NT** | **66.13%** |
-| DeepSEA | 65.86% |
-| KEGRU | 64.71% |
-| DeeperBind | 62.60% |
+| Model | Accuracy | Model reference |
+| --- | ---: | --- |
+| **MIL-NT** | **66.13%** | — |
+| DeepSEA | 65.86% | [Zhou & Troyanskaya, 2015](https://www.nature.com/articles/nmeth.3547) |
+| KEGRU | 64.71% | [Shen et al., 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6189047/) |
+| DeeperBind | 62.60% | [Hassanzadeh & Wang, 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC7302108/) |
+| SNP2Vec (Dipformer) | 61.10% | [Cahyawijaya et al., 2022](https://aclanthology.org/2022.bionlp-1.14.pdf#page=9) |
+
+SNP2Vec reports 64.30% with APOE plus 20 kb of surrounding sequence. [SNP2Vec, Table 3](https://aclanthology.org/2022.bionlp-1.14.pdf#page=9)
 
 ## Run the code
 
