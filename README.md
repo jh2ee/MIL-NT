@@ -27,7 +27,8 @@ Baseline scores are 5-fold means.
 
 ## Run the code
 
-- Run from the directory containing `trainer.py`.
+- The `src/` directory contains the training entry point, model, data loader, encoder wrappers, and utilities.
+- Run the commands from the repository root so `data/` and `output/` resolve relative to it.
 - Install a CUDA-enabled PyTorch build for FP16 training, then install the Python dependencies below.
 
 ```bash
@@ -49,7 +50,7 @@ MODEL_ARGS=(
   --batch_size 1 --eval_batch_size 1 --val_max_loci_per_bag 0
 )
 
-python trainer.py --mode train "${MODEL_ARGS[@]}" \
+python src/trainer.py --mode train "${MODEL_ARGS[@]}" \
   --train_csv data/train.csv --val_csv data/val.csv \
   --epochs 100 --lr 0.0001 --warmup_steps 200 --seed 42 --fp16 \
   --save_dir output/mil-nt
@@ -61,7 +62,7 @@ python trainer.py --mode train "${MODEL_ARGS[@]}" \
 - Load `best_acc.pt`, which the trainer selects by validation accuracy. Allow about 9.5 GiB per saved checkpoint because each contains the backbone weights.
 
 ```bash
-python trainer.py --mode test "${MODEL_ARGS[@]}" \
+python src/trainer.py --mode test "${MODEL_ARGS[@]}" \
   --test_csv data/test.csv \
   --ckpt_path output/mil-nt/runs/best_acc.pt
 ```
